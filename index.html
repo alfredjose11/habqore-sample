@@ -1,0 +1,1874 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HABQORE — The Core of Corporate Intelligence</title>
+    <meta name="description" content="HABQORE is a Corporate Intelligence and Performance Advisory firm transforming business data into actionable insights.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     HABQORE LOGO SVG — Reusable Symbol
+     (exact recreation of the molecular network logo)
+══════════════════════════════════════════ -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="habqore-logo-symbol" viewBox="0 0 80 80">
+      <!-- Outer ring dots -->
+      <circle cx="40" cy="6"  r="4.5" fill="#1d3a8a"/>
+      <circle cx="70" cy="22" r="3.5" fill="#1d3a8a"/>
+      <circle cx="74" cy="50" r="3"   fill="#1d3a8a"/>
+      <circle cx="58" cy="72" r="3.5" fill="#1d3a8a"/>
+      <circle cx="22" cy="72" r="3"   fill="#1d3a8a"/>
+      <circle cx="6"  cy="50" r="3.5" fill="#1d3a8a"/>
+      <circle cx="10" cy="22" r="3"   fill="#1d3a8a"/>
+      <!-- Middle ring dots -->
+      <circle cx="40" cy="18" r="3.5" fill="#2563eb"/>
+      <circle cx="58" cy="27" r="3"   fill="#2563eb"/>
+      <circle cx="62" cy="46" r="2.5" fill="#2563eb"/>
+      <circle cx="53" cy="62" r="3"   fill="#2563eb"/>
+      <circle cx="27" cy="62" r="2.5" fill="#2563eb"/>
+      <circle cx="18" cy="46" r="3"   fill="#2563eb"/>
+      <circle cx="22" cy="27" r="2.5" fill="#2563eb"/>
+      <!-- Center -->
+      <circle cx="40" cy="40" r="7"   fill="none" stroke="#1d3a8a" stroke-width="2"/>
+      <circle cx="40" cy="40" r="3.5" fill="#1d3a8a"/>
+      <!-- Connection lines (outer to mid) -->
+      <line x1="40" y1="6"  x2="40" y2="18" stroke="#2563eb" stroke-width="1.2" opacity="0.6"/>
+      <line x1="70" y1="22" x2="58" y2="27" stroke="#2563eb" stroke-width="1.2" opacity="0.6"/>
+      <line x1="74" y1="50" x2="62" y2="46" stroke="#2563eb" stroke-width="1.2" opacity="0.6"/>
+      <line x1="58" y1="72" x2="53" y2="62" stroke="#2563eb" stroke-width="1.2" opacity="0.6"/>
+      <line x1="22" y1="72" x2="27" y2="62" stroke="#2563eb" stroke-width="1.2" opacity="0.6"/>
+      <line x1="6"  y1="50" x2="18" y2="46" stroke="#2563eb" stroke-width="1.2" opacity="0.6"/>
+      <line x1="10" y1="22" x2="22" y2="27" stroke="#2563eb" stroke-width="1.2" opacity="0.6"/>
+      <!-- Connection lines (mid to center) -->
+      <line x1="40" y1="18" x2="40" y2="33" stroke="#1d3a8a" stroke-width="1" opacity="0.5"/>
+      <line x1="58" y1="27" x2="46" y2="34" stroke="#1d3a8a" stroke-width="1" opacity="0.5"/>
+      <line x1="62" y1="46" x2="47" y2="40" stroke="#1d3a8a" stroke-width="1" opacity="0.5"/>
+      <line x1="53" y1="62" x2="44" y2="47" stroke="#1d3a8a" stroke-width="1" opacity="0.5"/>
+      <line x1="27" y1="62" x2="36" y2="47" stroke="#1d3a8a" stroke-width="1" opacity="0.5"/>
+      <line x1="18" y1="46" x2="33" y2="40" stroke="#1d3a8a" stroke-width="1" opacity="0.5"/>
+      <line x1="22" y1="27" x2="34" y2="34" stroke="#1d3a8a" stroke-width="1" opacity="0.5"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ══════════════════════════════════════════
+     PAGE LOADER
+══════════════════════════════════════════ -->
+<div class="page-loader" id="pageLoader">
+    <div class="loader-body">
+        <div class="loader-logo-wrap">
+            <!-- Try actual logo file first -->
+            <img src="logo final.png" alt="HABQORE" class="loader-logo-file" id="loaderLogoFile"
+                 onerror="this.style.display='none';document.getElementById('loaderLogoSvg').style.display='flex'">
+            <!-- SVG fallback (logo symbol + company name side-by-side) -->
+            <div class="loader-logo-svg" id="loaderLogoSvg" style="display:none">
+                <svg width="64" height="64" class="loader-svg-icon"><use href="#habqore-logo-symbol"/></svg>
+                <div class="loader-wordmark">
+                    <span class="wm-hab">hab</span><span class="wm-qore">qore</span>
+                </div>
+            </div>
+        </div>
+        <!-- Tagline, progress bar, and text stacked below -->
+        <span class="wm-tag">The Core of Corporate Intelligence</span>
+        <div class="loader-track"><div class="loader-fill" id="loaderFill"></div></div>
+        <p class="loader-caption" id="loaderCaption">Initializing...</p>
+    </div>
+</div>
+
+<!-- Scroll Progress -->
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- ══════════════════════════════════════════
+     HEADER / NAV
+══════════════════════════════════════════ -->
+<header class="site-header" id="siteHeader">
+    <div class="container header-row">
+
+        <!-- Logo -->
+        <a href="#home" class="site-logo">
+            <!-- Real logo file -->
+            <img src="logo final.png" alt="HABQORE" class="logo-img" id="headerLogoImg"
+                 onerror="this.style.display='none';document.getElementById('headerLogoFallback').style.display='flex'">
+            <!-- SVG fallback logo -->
+            <div class="logo-fallback" id="headerLogoFallback" style="display:none">
+                <svg width="40" height="40"><use href="#habqore-logo-symbol"/></svg>
+                <div class="logo-text-group">
+                    <span class="lt-hab">hab</span><span class="lt-qore">qore</span>
+                    <span class="lt-sub">The Core of Corporate Intelligence</span>
+                </div>
+            </div>
+        </a>
+
+        <!-- Nav Links -->
+        <nav class="main-nav" id="mainNav">
+            <a href="#home"       class="nav-item active">Home</a>
+            <a href="#about"      class="nav-item">About Us</a>
+            <a href="#services"   class="nav-item">Services</a>
+            <a href="#industries" class="nav-item">Industries</a>
+            <a href="#leadership" class="nav-item">Leadership</a>
+            <a href="#clients"    class="nav-item">Our Clients</a>
+            <a href="#careers"    class="nav-item">Careers</a>
+            <a href="#contact"    class="nav-item">Contact Us</a>
+            <a href="#contact"    class="nav-btn">Let's Connect</a>
+        </nav>
+
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle Navigation">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</header>
+
+<!-- ══════════════════════════════════════════
+     §01 HERO
+══════════════════════════════════════════ -->
+<section id="home" class="hero-section">
+
+    <!-- ┌─────────────────────────────────────────────────────┐
+         │  BACKDROP ZONE — Hero                              │
+         │  To add image: set data-bg-src="images/hero.jpg"  │
+         │  data-bg-overlay controls darkness (0.0–1.0)      │
+         └─────────────────────────────────────────────────────┘ -->
+    <div class="bd hero-bd" data-bg-src="home.png" data-bg-overlay="0.0" data-bd-type="light">
+        <!-- Light animated background (shown when no image is set) -->
+        <div class="hero-grad-light"></div>
+        <div class="hero-mesh-light"></div>
+        <div class="blob-light b1-light"></div>
+        <div class="blob-light b2-light"></div>
+        <div class="blob-light b3-light"></div>
+    </div>
+
+    <div class="container hero-grid">
+        <!-- Left: copy -->
+        <div class="hero-copy" data-aos="fade-right">
+            <div class="hero-eyebrow">
+                <span class="pulse-dot"></span>
+                The Core of Corporate Intelligence
+            </div>
+            <h1 class="hero-h1">
+                Transforming Data<br>into Decisions.
+                <span class="h1-accent">Transforming Decisions<br>into Performance.</span>
+            </h1>
+            <p class="hero-p">
+                We help organizations turn business data into actionable intelligence through analytics, governance, and operational excellence — driving profitability, strengthening control, and enabling scalable growth.
+            </p>
+            <div class="hero-actions">
+                <a href="#services" class="btn btn-blue">
+                    Explore Our Services
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="9 18 15 12 9 6"/></svg>
+                </a>
+                <a href="#contact" class="btn btn-outline-navy">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    Schedule a Consultation
+                </a>
+            </div>
+        </div>
+
+        <!-- Right: Pedestal with 3D tablet -->
+        <!-- Right: Pedestal with 3D tablet -->
+        <div class="hero-visual" data-aos="fade-left" data-aos-delay="150">
+            <!-- Pedestal and Screen container -->
+            <div class="pedestal-container">
+                <!-- Connecting SVG Network Lines (Vector graphics) -->
+                
+
+                <!-- Floating circular chips (Premium SVG icons) -->
+                <div class="floating-chip chip-a" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="chip-inner">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+                    </div>
+                </div>
+
+                <div class="floating-chip chip-b" data-aos="zoom-in" data-aos-delay="500">
+                    <div class="chip-inner">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                    </div>
+                </div>
+
+                <div class="floating-chip chip-c" data-aos="zoom-in" data-aos-delay="600">
+                    <div class="chip-inner">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><line x1="12" y1="8" x2="5" y2="16"/><line x1="12" y1="8" x2="19" y2="16"/></svg>
+                    </div>
+                </div>
+
+
+                <!-- Floating square metric card on the left side of the tablet -->
+                <div class="floating-metric-card" data-aos="fade-right" data-aos-delay="550">
+                    <div class="metric-card-inner">
+                        <div class="metric-card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3D Vertical Bar columns rising in the background on the right -->
+                <div class="decor-bars">
+                    <div class="decor-bar bar-1"></div>
+                    <div class="decor-bar bar-2"></div>
+                    <div class="decor-bar bar-3"></div>
+                </div>
+
+                <!-- 3D Pie Chart Piece in the bottom right foreground -->
+                <div class="decor-pie" data-aos="zoom-in" data-aos-delay="700">
+                    <svg viewBox="0 0 100 100">
+                        <defs>
+                            <linearGradient id="pie-grad" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#3b82f6" />
+                                <stop offset="100%" stop-color="#1d4ed8" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M50,50 L50,15 A35,35 0 0,1 85,50 Z" fill="url(#pie-grad)" />
+                        <path d="M50,50 L85,50 A35,35 0 0,1 50,85 Z" fill="#eff6ff" stroke="#cbd5e1" stroke-width="0.8" />
+                        <path d="M50,50 L50,85 A35,35 0 0,1 15,50 A35,35 0 0,1 50,15 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8" />
+                    </svg>
+                </div>
+
+                <!-- 3D Tablet Mockup -->
+                <div class="tablet-mockup">
+                    <div class="tablet-screen">
+                        <!-- Dashboard Sidebar + Main Layout -->
+                        <div class="tablet-layout">
+                            
+                            <!-- Left Sidebar Navigation -->
+                            <aside class="db-sidebar">
+                                <div class="sidebar-icon active">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                                </div>
+                                <div class="sidebar-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                                </div>
+                                <div class="sidebar-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                                </div>
+                                <div class="sidebar-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                                </div>
+                                <div class="sidebar-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                                </div>
+                            </aside>
+                            
+                            <!-- Main Content Area -->
+                            <div class="db-main">
+                                <!-- Top Header -->
+                                <header class="db-header">
+                                    <div class="db-logo-group">
+                                        <img src="logo final.png" alt="habqore" class="db-logo-img">
+                                    </div>
+                                    <div class="db-header-actions">
+                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-7"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                                        <div class="db-profile-avatar"></div>
+                                    </div>
+                                </header>
+                                
+                                <!-- Grid Panel -->
+                                <div class="db-panel-grid">
+                                    <!-- Left Column -->
+                                    <div class="db-panel-left">
+                                        <!-- Revenue Growth Card -->
+                                        <div class="db-panel-card">
+                                            <span class="db-panel-label">Revenue Growth</span>
+                                            <div class="db-panel-val-row">
+                                                <span class="db-panel-val text-blue">+<span class="count-up" data-target="28">0</span>.6%</span>
+                                                <span class="db-trend-indicator up">
+                                                    <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><polyline points="18 15 12 9 6 15"/></svg>
+                                                </span>
+                                            </div>
+                                            <span class="db-panel-sub">vs last month</span>
+                                        </div>
+                                        
+                                        <!-- Performance Overview Card -->
+                                        <div class="db-panel-card">
+                                            <span class="db-panel-label">Performance Overview</span>
+                                            <div class="db-panel-chart">
+                                                <svg viewBox="0 0 200 60" class="db-panel-svg">
+                                                    <defs>
+                                                        <linearGradient id="db-chart-grad" x1="0" y1="0" x2="0" y2="1">
+                                                            <stop offset="0%" stop-color="#2563eb" stop-opacity="0.25"/>
+                                                            <stop offset="100%" stop-color="#2563eb" stop-opacity="0"/>
+                                                        </linearGradient>
+                                                    </defs>
+                                                    <path d="M0,50 C20,50 30,35 50,40 C70,45 80,20 100,30 C120,40 130,15 150,20 C170,25 180,10 200,5 L200,60 L0,60 Z" fill="url(#db-chart-grad)"/>
+                                                    <path d="M0,50 C20,50 30,35 50,40 C70,45 80,20 100,30 C120,40 130,15 150,20 C170,25 180,10 200,5" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/>
+                                                    <circle cx="200" cy="5" r="3.5" fill="#2563eb"/>
+                                                    <circle cx="100" cy="30" r="3" fill="#1a3a8a"/>
+                                                </svg>
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- Top Performing Segments Card -->
+                                        <div class="db-panel-card">
+                                            <span class="db-panel-label">Top Performing Segments</span>
+                                            <div class="db-segments-list">
+                                                <div class="db-segment-item">
+                                                    <div class="db-seg-info">
+                                                        <span class="db-seg-name">Healthcare</span>
+                                                        <span class="db-seg-val">78%</span>
+                                                    </div>
+                                                    <div class="db-seg-bar-track"><div class="db-seg-bar-fill" style="width: 78%"></div></div>
+                                                </div>
+                                                <div class="db-segment-item">
+                                                    <div class="db-seg-info">
+                                                        <span class="db-seg-name">Manufacturing</span>
+                                                        <span class="db-seg-val">62%</span>
+                                                    </div>
+                                                    <div class="db-seg-bar-track"><div class="db-seg-bar-fill" style="width: 62%"></div></div>
+                                                </div>
+                                                <div class="db-segment-item">
+                                                    <div class="db-seg-info">
+                                                        <span class="db-seg-name">Education</span>
+                                                        <span class="db-seg-val">54%</span>
+                                                    </div>
+                                                    <div class="db-seg-bar-track"><div class="db-seg-bar-fill" style="width: 54%"></div></div>
+                                                </div>
+                                                <div class="db-segment-item">
+                                                    <div class="db-seg-info">
+                                                        <span class="db-seg-name">Retail</span>
+                                                        <span class="db-seg-val">45%</span>
+                                                    </div>
+                                                    <div class="db-seg-bar-track"><div class="db-seg-bar-fill" style="width: 45%"></div></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Right Column -->
+                                    <div class="db-panel-right">
+                                        <!-- Profit Margin Card -->
+                                        <div class="db-panel-card card-row">
+                                            <div class="db-card-text-col">
+                                                <span class="db-panel-label">Profit Margin</span>
+                                                <span class="db-panel-val text-navy"><span class="count-up" data-target="23">0</span>.8%</span>
+                                                <span class="db-panel-sub">vs last month</span>
+                                            </div>
+                                            <div class="db-card-chart-col">
+                                                <div class="db-donut-wrap">
+                                                    <svg viewBox="0 0 36 36" class="donut-svg">
+                                                        <path class="donut-ring" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#f1f5f9" stroke-width="4.5"/>
+                                                        <path class="donut-segment" stroke-dasharray="23.8, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/>
+                                                    </svg>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- Cash Flow Card -->
+                                        <div class="db-panel-card">
+                                            <span class="db-panel-label">Cash Flow</span>
+                                            <div class="db-panel-val-row">
+                                                <span class="db-panel-val text-navy">₹ <span class="count-up" data-target="12">0</span>.4 Cr</span>
+                                                <span class="db-trend-indicator up">
+                                                    <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><polyline points="18 15 12 9 6 15"/></svg>
+                                                </span>
+                                            </div>
+                                            <span class="db-panel-sub" style="margin-bottom: 0.5rem">vs last month</span>
+                                            <div class="db-bar-chart">
+                                                <div class="db-bar" style="height: 20%"></div>
+                                                <div class="db-bar" style="height: 35%"></div>
+                                                <div class="db-bar" style="height: 48%"></div>
+                                                <div class="db-bar" style="height: 60%"></div>
+                                                <div class="db-bar" style="height: 75%"></div>
+                                                <div class="db-bar" style="height: 90%"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Three pillars bar at bottom of hero -->
+    <div class="container">
+        <div class="pillars-card" data-aos="fade-up" data-aos-delay="300">
+            <div class="pillar-col">
+                <div class="pillar-icon-box">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/></svg>
+                </div>
+                <div class="pillar-text">
+                    <h4>Data-Driven Intelligence</h4>
+                    <p>Actionable insights to make smarter decisions.</p>
+                </div>
+            </div>
+            <div class="pillar-divider"></div>
+            <div class="pillar-col">
+                <div class="pillar-icon-box">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </div>
+                <div class="pillar-text">
+                    <h4>Stronger Control</h4>
+                    <p>Governance, reporting & operational discipline.</p>
+                </div>
+            </div>
+            <div class="pillar-divider"></div>
+            <div class="pillar-col">
+                <div class="pillar-icon-box">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                </div>
+                <div class="pillar-text">
+                    <h4>Scalable Growth</h4>
+                    <p>Systems and development built for long-term success.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     §02 ABOUT
+══════════════════════════════════════════ -->
+<section id="about" class="page-sec sec-white">
+
+    <!-- ┌─────────────────────────────────────────────────────────────────┐
+         │  BACKDROP ZONE — About Us                                       │
+         │  Dynamically sources "about us backdrop .png" as background    │
+         │  Flipped to "dark" profile to hande deep contrast aesthetics   │
+         └─────────────────────────────────────────────────────────────────┘ -->
+    <!-- Ensure the data-bg-src precisely matches the system image file identifier: about-us-backdrop.png -->
+<div class="bd" data-bg-src="aboutus.png" data-bg-overlay="0.0" data-bd-type="light"></div>
+
+    <div class="container">
+        <!-- TOP GRID: Left is Copy, Right is Interactive SVG Pedestal -->
+        <div class="about-top-grid">
+            <!-- Left Copy -->
+            <div class="about-copy" data-aos="fade-right">
+                <span class="eyebrow">About HABQORE</span>
+                <h2 class="about-h2">The Core of <em>Corporate Intelligence</em></h2>
+                <div class="about-paragraphs">
+                    <p class="lede">HABQORE is the flagship advisory brand of <strong>HABIQON LIFE LLP</strong>, established to help organizations transform business information into strategic intelligence.</p>
+                    <p>We combine expertise across finance, analytics, technology, operations, and governance to provide leadership teams with actionable insights that improve performance and support long-term growth.</p>
+                    <p>Unlike traditional consulting firms that focus on isolated business functions, HABQORE takes an integrated approach — connecting financial performance, operational efficiency, business intelligence, governance, and digital transformation into a unified decision-making ecosystem.</p>
+                    <p>Our solutions empower <strong>CEOs, Directors, CFOs, Management Teams, Hospitals, Educational Institutions, Manufacturing Companies, NGOs, and Growth-Oriented Enterprises</strong> to make informed decisions with confidence.</p>
+                </div>
+            </div>
+            
+            <!-- Right Interactive SVG Pedestal -->
+            <div class="about-visual" data-aos="fade-left">
+                <div class="about-pedestal-wrapper">
+                    <svg class="about-orbital-svg" viewBox="0 0 400 440">
+                        <defs>
+                            <!-- Radial glows and linear gradients -->
+                            <radialGradient id="pedestal-top-glow" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#2563eb" stop-opacity="0.3"/>
+                                <stop offset="100%" stop-color="#2563eb" stop-opacity="0"/>
+                            </radialGradient>
+                            <linearGradient id="pedestal-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#ffffff"/>
+                                <stop offset="100%" stop-color="#e2e8f0"/>
+                            </linearGradient>
+                            <linearGradient id="pedestal-edge-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#f8fafc"/>
+                                <stop offset="100%" stop-color="#cbd5e1"/>
+                            </linearGradient>
+                            
+                            <!-- Shadow filters -->
+                            <filter id="disc-shadow" x="-30%" y="-30%" width="160%" height="160%">
+                                <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.1"/>
+                            </filter>
+                            <filter id="pedestal-shadow" x="-10%" y="-10%" width="120%" height="120%">
+                                <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.06"/>
+                            </filter>
+                        </defs>
+
+                        <!-- --- 3D PEDESTAL BASE (Bottom-centered) --- -->
+                        <g transform="translate(0, 45)">
+                            <!-- Pedestal Glow -->
+                            <ellipse cx="200" cy="315" rx="145" ry="38" fill="url(#pedestal-top-glow)"/>
+
+                            <!-- Pedestal Layer 2 (Bottom layer) -->
+                            <!-- Base edge -->
+                            <path d="M 65 315 A 135 32 0 0 0 335 315 L 335 328 A 135 32 0 0 1 65 328 Z" fill="url(#pedestal-edge-grad)"/>
+                            <!-- Top surface -->
+                            <ellipse cx="200" cy="315" rx="135" ry="32" fill="url(#pedestal-grad)" stroke="#e2e8f0" stroke-width="1" filter="url(#pedestal-shadow)"/>
+
+                            <!-- Pedestal Layer 1 (Top layer) -->
+                            <!-- Base edge -->
+                            <path d="M 88 300 A 112 26 0 0 0 312 300 L 312 311 A 112 26 0 0 1 88 311 Z" fill="url(#pedestal-edge-grad)"/>
+                            <!-- Top surface -->
+                            <ellipse cx="200" cy="300" rx="112" ry="26" fill="url(#pedestal-grad)" stroke="#f1f5f9" stroke-width="1"/>
+                            
+                            <!-- Glow Rings on top -->
+                            <ellipse cx="200" cy="300" rx="85" ry="18" fill="none" stroke="#2563eb" stroke-width="2" opacity="0.35" stroke-dasharray="6 4"/>
+                            <ellipse cx="200" cy="300" rx="55" ry="12" fill="none" stroke="#2563eb" stroke-width="1.5" opacity="0.2"/>
+                        </g>
+
+                        <!-- --- CONCENTRIC ORBITS (Center is (200, 180)) --- -->
+                        <!-- Orbit 1 (Inner) -->
+                        <ellipse cx="200" cy="180" rx="85" ry="85" fill="none" stroke="#e2e8f0" stroke-width="1.2" stroke-dasharray="4 8"/>
+                        <!-- Orbit 2 (Middle) -->
+                        <ellipse cx="200" cy="180" rx="125" ry="125" fill="none" stroke="#e2e8f0" stroke-width="1.2" stroke-dasharray="6 10"/>
+                        <!-- Orbit 3 (Outer) -->
+                        <ellipse cx="200" cy="180" rx="165" ry="165" fill="none" stroke="rgba(37,99,235,0.08)" stroke-width="1" stroke-dasharray="8 16"/>
+
+                        <!-- --- ANIMATED ORBITING GROUPS --- -->
+                        <!-- Outer Orbit Group -->
+                        <g class="orbit-group-outer">
+                            <!-- Network connecting lines -->
+                            <line x1="200" y1="180" x2="35" y2="180" stroke="rgba(37,99,235,0.08)" stroke-width="1.2"/>
+                            <line x1="200" y1="180" x2="315" y2="70" stroke="rgba(37,99,235,0.08)" stroke-width="1.2"/>
+                            
+                            <!-- Floating Node A (Large blue sphere) -->
+                            <circle cx="35" cy="180" r="10" fill="#2563eb"/>
+                            <circle cx="35" cy="180" r="15" fill="none" stroke="#2563eb" stroke-width="1" opacity="0.4" class="pulse-ring-node"/>
+                            
+                            <!-- Floating Node B (Medium light blue sphere) -->
+                            <circle cx="315" cy="70" r="7.5" fill="#60a5fa"/>
+                            
+                            <!-- Translucent Isometric Cube 1 -->
+                            <g transform="translate(90, 45) scale(0.7)">
+                                <polygon points="15,0 30,8 15,16 0,8" fill="#e2e8f0" opacity="0.8" stroke="#cbd5e1" stroke-width="0.5"/>
+                                <polygon points="0,8 15,16 15,31 0,23" fill="#cbd5e1" opacity="0.8" stroke="#cbd5e1" stroke-width="0.5"/>
+                                <polygon points="15,16 30,8 30,23 15,31" fill="#94a3b8" opacity="0.8" stroke="#94a3b8" stroke-width="0.5"/>
+                            </g>
+                        </g>
+
+                        <!-- Middle Orbit Group -->
+                        <g class="orbit-group-mid">
+                            <!-- Network lines -->
+                            <line x1="200" y1="180" x2="200" y2="55" stroke="rgba(37,99,235,0.08)" stroke-width="1.2"/>
+                            <line x1="200" y1="180" x2="288" y2="268" stroke="rgba(37,99,235,0.08)" stroke-width="1.2"/>
+                            <line x1="200" y1="180" x2="92" y2="252" stroke="rgba(37,99,235,0.08)" stroke-width="1.2"/>
+
+                            <!-- Floating Node C (Blue sphere) -->
+                            <circle cx="200" cy="55" r="11" fill="#3b82f6"/>
+                            <circle cx="200" cy="55" r="16" fill="none" stroke="#3b82f6" stroke-width="1" opacity="0.3" class="pulse-ring-node"/>
+
+                            <!-- Floating Node D (Dark blue sphere) -->
+                            <circle cx="288" cy="268" r="8" fill="#1d4ed8"/>
+
+                            <!-- Floating Node E (Small blue sphere) -->
+                            <circle cx="92" cy="252" r="6" fill="#93c5fd"/>
+
+                            <!-- Translucent Isometric Cube 2 -->
+                            <g transform="translate(290, 120) rotate(15) scale(0.85)">
+                                <polygon points="15,0 30,8 15,16 0,8" fill="#bfdbfe" opacity="0.75" stroke="#60a5fa" stroke-width="0.5"/>
+                                <polygon points="0,8 15,16 15,31 0,23" fill="#60a5fa" opacity="0.75" stroke="#60a5fa" stroke-width="0.5"/>
+                                <polygon points="15,16 30,8 30,23 15,31" fill="#2563eb" opacity="0.75" stroke="#2563eb" stroke-width="0.5"/>
+                            </g>
+                        </g>
+
+                        <!-- Inner Orbit Group -->
+                        <g class="orbit-group-inner">
+                            <line x1="200" y1="180" x2="140" y2="120" stroke="rgba(37,99,235,0.08)" stroke-width="1.2"/>
+                            
+                            <!-- Floating Node F (Small blue sphere) -->
+                            <circle cx="140" cy="120" r="6" fill="#2563eb"/>
+                        </g>
+
+                        <!-- --- CENTRAL FLOATING DISC --- -->
+                        <g class="about-central-disc-group">
+                            <!-- Outer glow & border -->
+                            <circle cx="200" cy="180" r="56" fill="#eff6ff" opacity="0.8"/>
+                            <circle cx="200" cy="180" r="50" fill="none" stroke="#dbeafe" stroke-width="2"/>
+                            <!-- Disc surface -->
+                            <circle cx="200" cy="180" r="44" fill="#ffffff" filter="url(#disc-shadow)"/>
+                            <circle cx="200" cy="180" r="36" fill="none" stroke="#f1f5f9" stroke-width="1"/>
+                            
+                            <!-- PNG Brand Logo -->
+                            <image href="logo.png" x="170" y="150" width="60" height="60" preserveAspectRatio="xMidYMid meet"/>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- BOTTOM PILLARS: Vision, Mission & Core Values inside unified card -->
+        <div class="about-pillars-card" data-aos="fade-up" data-aos-delay="100">
+            <!-- Column 1: Vision -->
+            <div class="about-pillar-col">
+                <div class="pillar-header">
+                    <div class="pillar-icon-box">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                    </div>
+                    <h4>Vision</h4>
+                </div>
+                <p>To become a trusted Corporate Intelligence and Business Performance Advisory partner for organizations across industries.</p>
+            </div>
+            
+            <div class="about-pillar-divider"></div>
+            
+            <!-- Column 2: Mission -->
+            <div class="about-pillar-col">
+                <div class="pillar-header">
+                    <div class="pillar-icon-box">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    </div>
+                    <h4>Mission</h4>
+                </div>
+                <p>To empower organizations with financial clarity, operational discipline, and intelligence-driven decision-making that creates measurable business value.</p>
+            </div>
+            
+            <div class="about-pillar-divider"></div>
+            
+            <!-- Column 3: Core Values -->
+            <div class="about-pillar-col">
+                <div class="pillar-header">
+                    <h4>Core Values</h4>
+                </div>
+                <ul class="about-values-list">
+                    <li><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg>Integrity</li>
+                    <li><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg>Intelligence</li>
+                    <li><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg>Excellence</li>
+                    <li><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg>Innovation</li>
+                    <li><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg>Partnership</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <!-- Applied dark section label overlay -->
+    <div class="sec-label sec-label-dark">02. ABOUT US</div>
+</section>
+<section id="services" class="page-sec sec-off cyber-services-section">
+
+    <div class="service-backdrop-layer"></div>
+
+    <div class="container services-inner-container">
+        
+        <div class="sec-head" data-aos="fade-up">
+            <span class="eyebrow">OUR SERVICES</span>
+            <h2>
+                Intelligence Solutions That <br>
+                <span class="gradient-text">Drive Performance</span>
+            </h2>
+            <p class="sec-sub">
+                From data to decisions, we empower organizations with intelligence, control, and strategies built for scalable growth.
+            </p>
+        </div>
+
+        <div class="svc-carousel-wrapper">
+            
+            <div class="svc-marquee-track">
+                
+                <div class="svc-card">
+                    <span class="svc-n">01</span>
+                    <div class="svc-ico">
+                        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="18" height="18" rx="2" stroke="#2563eb" stroke-opacity="0.25" fill="rgba(37, 99, 235, 0.05)"/>
+                            <path d="M7 17v-4" stroke="#38bdf8"/>
+                            <path d="M12 17V7" stroke="#60a5fa"/>
+                            <path d="M17 17v-7" stroke="#38bdf8"/>
+                            <path d="M6 7l5-3 6 4" stroke="#60a5fa" stroke-dasharray="2 2"/>
+                        </svg>
+                    </div>
+                    <h3>Power BI & Corporate Intelligence</h3>
+                    <p>Enterprise Power BI solutions integrating finance, operations, sales, ERP, and HR data.</p>
+                    
+                    <div class="svc-content-fold">
+                        <ul class="svc-ul">
+                            <li><span class="bullet-check">✓</span> Enterprise Power BI Deployment</li>
+                            <li><span class="bullet-check">✓</span> Dashboard Design & KPI Frameworks</li>
+                            <li><span class="bullet-check">✓</span> Data Modelling & Transformation</li>
+                        </ul>
+                        <div class="svc-result"><strong>Outcome:</strong> Real-time visibility & faster decisions.</div>
+                    </div>
+                    <div class="action-plus">+</div>
+                </div>
+
+                <div class="svc-card">
+                    <span class="svc-n">02</span>
+                    <div class="svc-ico">
+                        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21.21 15.89A10 10 0 1 1 8 2.83" stroke="#2563eb" stroke-opacity="0.3"/>
+                            <path d="M22 12A10 10 0 0 0 12 2v10z" stroke="#38bdf8" fill="rgba(56, 189, 248, 0.1)"/>
+                            <path d="M12 12l5 5" stroke="#60a5fa"/>
+                        </svg>
+                    </div>
+                    <h3>Financial Intelligence & Profitability</h3>
+                    <p>Comprehensive understanding of margins, costs, and performance drivers across targets.</p>
+                    
+                    <div class="svc-content-fold">
+                        <ul class="svc-ul">
+                            <li><span class="bullet-check">✓</span> Profitability & Cost Analysis</li>
+                            <li><span class="bullet-check">✓</span> Activity-Based Costing</li>
+                            <li><span class="bullet-check">✓</span> Expense Rationalization</li>
+                        </ul>
+                        <div class="svc-result"><strong>Outcome:</strong> Improved margins & reduced wastage.</div>
+                    </div>
+                    <div class="action-plus">+</div>
+                </div>
+
+                <div class="svc-card active-glow-default">
+                    <span class="svc-n">03</span>
+                    <div class="svc-ico">
+                        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="#2563eb" stroke-opacity="0.3"/>
+                            <polyline points="14 2 14 8 20 8" stroke="#60a5fa"/>
+                            <path d="M12 11v5" stroke="#38bdf8"/>
+                            <path d="M9 14h6" stroke="#38bdf8"/>
+                        </svg>
+                    </div>
+                    <h3>Financial Control, MIS & Reporting</h3>
+                    <p>Transform accounting data into management intelligence layers.</p>
+                    
+                    <div class="svc-content-fold">
+                        <ul class="svc-ul">
+                            <li><span class="bullet-check">✓</span> MIS Design & Implementation</li>
+                            <li><span class="bullet-check">✓</span> P&L & Variance Analysis</li>
+                            <li><span class="bullet-check">✓</span> Executive Dashboard Reporting</li>
+                        </ul>
+                        <div class="svc-result"><strong>Outcome:</strong> Enhanced visibility & stronger decisions.</div>
+                    </div>
+                    <div class="action-plus">+</div>
+                </div>
+
+                <div class="svc-card">
+                    <span class="svc-n">04</span>
+                    <div class="svc-ico">
+                        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10" stroke="#2563eb" stroke-opacity="0.25"/>
+                            <circle cx="12" cy="12" r="6" stroke="#60a5fa"/>
+                            <circle cx="12" cy="12" r="2" stroke="#38bdf8" fill="#38bdf8"/>
+                            <path d="M19 5l-4 4" stroke="#38bdf8"/>
+                        </svg>
+                    </div>
+                    <h3>Budgeting & Performance</h3>
+                    <p>Align business strategy, budgeting, and corporate performance.</p>
+                    
+                    <div class="svc-content-fold">
+                        <ul class="svc-ul">
+                            <li><span class="bullet-check">✓</span> Annual Budgeting & Forecasting</li>
+                            <li><span class="bullet-check">✓</span> KPI Development & Tracking</li>
+                            <li><span class="bullet-check">✓</span> Corrective Action Monitoring</li>
+                        </ul>
+                        <div class="svc-result"><strong>Outcome:</strong> Disciplined execution & execution.</div>
+                    </div>
+                    <div class="action-plus">+</div>
+                </div>
+
+                <div class="svc-card">
+                    <span class="svc-n">05</span>
+                    <div class="svc-ico">
+                        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="#2563eb" stroke-opacity="0.3" fill="rgba(37, 99, 235, 0.03)"/>
+                            <path d="M9 11l2 2 4-4" stroke="#38bdf8"/>
+                        </svg>
+                    </div>
+                    <h3>Board Governance & Reporting</h3>
+                    <p>Intelligence architecture tailored to corporate leadership frameworks.</p>
+                    
+                    <div class="svc-content-fold">
+                        <ul class="svc-ul">
+                            <li><span class="bullet-check">✓</span> Board Reporting Frameworks</li>
+                            <li><span class="bullet-check">✓</span> Governance Framework Design</li>
+                            <li><span class="bullet-check">✓</span> Risk Reporting & Management</li>
+                        </ul>
+                        <div class="svc-result"><strong>Outcome:</strong> Better governance & decisions.</div>
+                    </div>
+                    <div class="action-plus">+</div>
+                </div>
+
+                <div class="svc-card">
+                    <span class="svc-n">06</span>
+                    <div class="svc-ico">
+                        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="9" cy="9" r="3" stroke="#38bdf8"/>
+                            <path d="M9 3v3M9 12v3M3 9h3M12 9h3" stroke="#38bdf8" stroke-opacity="0.4"/>
+                            <circle cx="17" cy="16" r="4" stroke="#60a5fa" fill="rgba(96, 165, 250, 0.05)"/>
+                            <path d="M17 11v1M17 20v1M12 16h1M21 16h1" stroke="#60a5fa" stroke-opacity="0.4"/>
+                        </svg>
+                    </div>
+                    <h3>Operational Excellence & Process</h3>
+                    <p>Build scalable systems with strong operational and control architecture.</p>
+                    
+                    <div class="svc-content-fold">
+                        <ul class="svc-ul">
+                            <li><span class="bullet-check">✓</span> Process Mapping & SOP Development</li>
+                            <li><span class="bullet-check">✓</span> Workflow Optimization Audits</li>
+                            <li><span class="bullet-check">✓</span> Data Governance Infrastructure</li>
+                        </ul>
+                        <div class="svc-result"><strong>Outcome:</strong> Scalable operations & consistency.</div>
+                    </div>
+                    <div class="action-plus">+</div>
+                </div>
+
+                <div class="svc-card">
+                    <span class="svc-n">07</span>
+                    <div class="svc-ico">
+                        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" stroke="#2563eb" stroke-opacity="0.3" fill="rgba(37, 99, 235, 0.03)"/>
+                            <path d="M12 12v6M9 15l3-3 3 3" stroke="#38bdf8"/>
+                        </svg>
+                    </div>
+                    <h3>ERP & Digital Transformation</h3>
+                    <p>Ensure technology investments deliver true architectural value.</p>
+                    
+                    <div class="svc-content-fold">
+                        <ul class="svc-ul">
+                            <li><span class="bullet-check">✓</span> ERP Readiness Evaluation</li>
+                            <li><span class="bullet-check">✓</span> Governance & Implementation</li>
+                            <li><span class="bullet-check">✓</span> Post-Implementation Review</li>
+                        </ul>
+                        <div class="svc-result"><strong>Outcome:</strong> Optimal integration yield & tech ROI.</div>
+                    </div>
+                    <div class="action-plus">+</div>
+                </div>
+
+                <div class="svc-card">
+                    <span class="svc-n">01</span>
+                    <div class="svc-ico">
+                        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="18" height="18" rx="2" stroke="#2563eb" stroke-opacity="0.25" fill="rgba(37, 99, 235, 0.05)"/>
+                            <path d="M7 17v-4" stroke="#38bdf8"/>
+                            <path d="M12 17V7" stroke="#60a5fa"/>
+                            <path d="M17 17v-7" stroke="#38bdf8"/>
+                            <path d="M6 7l5-3 6 4" stroke="#60a5fa" stroke-dasharray="2 2"/>
+                        </svg>
+                    </div>
+                    <h3>Power BI & Corporate Intelligence</h3>
+                    <p>Enterprise Power BI solutions integrating finance, operations, sales, ERP, and HR data.</p>
+                    <div class="svc-content-fold">
+                        <ul class="svc-ul">
+                            <li><span class="bullet-check">✓</span> Enterprise Power BI Deployment</li>
+                            <li><span class="bullet-check">✓</span> Dashboard Design & KPI Frameworks</li>
+                        </ul>
+                        <div class="svc-result"><strong>Outcome:</strong> Real-time visibility & decisions.</div>
+                    </div>
+                    <div class="action-plus">+</div>
+                </div>
+
+                <div class="svc-card">
+                    <span class="svc-n">02</span>
+                    <div class="svc-ico">
+                        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21.21 15.89A10 10 0 1 1 8 2.83" stroke="#2563eb" stroke-opacity="0.3"/>
+                            <path d="M22 12A10 10 0 0 0 12 2v10z" stroke="#38bdf8" fill="rgba(56, 189, 248, 0.1)"/>
+                            <path d="M12 12l5 5" stroke="#60a5fa"/>
+                        </svg>
+                    </div>
+                    <h3>Financial Intelligence & Profitability</h3>
+                    <p>Comprehensive understanding of margins, costs, and performance drivers across targets.</p>
+                    <div class="svc-content-fold">
+                        <ul class="svc-ul">
+                            <li><span class="bullet-check">✓</span> Profitability & Cost Analysis</li>
+                            <li><span class="bullet-check">✓</span> Activity-Based Costing</li>
+                        </ul>
+                        <div class="svc-result"><strong>Outcome:</strong> Improved margins & wastage limits.</div>
+                    </div>
+                    <div class="action-plus">+</div>
+                </div>
+
+                <div class="svc-card">
+                    <span class="svc-n">03</span>
+                    <div class="svc-ico">
+                        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="#2563eb" stroke-opacity="0.3"/>
+                            <polyline points="14 2 14 8 20 8" stroke="#60a5fa"/>
+                            <path d="M12 11v5" stroke="#38bdf8"/>
+                            <path d="M9 14h6" stroke="#38bdf8"/>
+                        </svg>
+                    </div>
+                    <h3>Financial Control, MIS & Reporting</h3>
+                    <p>Transform accounting data into management intelligence layers.</p>
+                    <div class="svc-content-fold">
+                        <ul class="svc-ul">
+                            <li><span class="bullet-check">✓</span> MIS Design & Implementation</li>
+                            <li><span class="bullet-check">✓</span> Cash Flow Analysis Metrics</li>
+                        </ul>
+                        <div class="svc-result"><strong>Outcome:</strong> Enhanced visibility & decisions.</div>
+                    </div>
+                    <div class="action-plus">+</div>
+                </div>
+
+            </div>
+        </div>
+
+
+    </div>
+</section>
+    <div class="sec-label">03. SERVICES</div>
+</section>
+<!-- ══════════════════════════════════════════
+     §04 INDUSTRIES (EXACT MATCH MULTI-GRID)
+══════════════════════════════════════════ -->
+<section id="industries" class="page-sec sec-off">
+
+    
+    <!-- Backdrop Layer pointing directly to your graphic asset -->
+    <div class="bd" data-bg-src="industries.png" data-bg-overlay="0.00" data-bd-type="light"></div>
+
+    <div class="container">
+        <div class="ind-layout">
+            
+            <!-- Left Header Details Column -->
+            <div class="ind-left" data-aos="fade-right">
+                <span class="eyebrow">Industries We Serve</span>
+                <h2 class="ind-h2">Industry-Focused <br><span class="h2-serif">Intelligence Solutions</span></h2>
+                <p>Every industry has unique operational, financial, and governance challenges. HABQORE delivers customised intelligence solutions tailored to industry-specific needs.</p>
+                
+                <a href="#contact" class="btn btn-premium-pill">
+                    Explore All Industries <span class="pill-arrow">&rarr;</span>
+                </a>
+            </div>
+            
+            <!-- Right Matrix: 4x2 Elongated Glass Panels Grid -->
+            <div class="ind-grid" data-aos="fade-left">
+                
+                <!-- Panel 01 -->
+                <div class="ind-tile">
+                    <div class="tile-inner-glow"></div>
+                    <div class="ind-icon-wrap">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 21V8l-7-5-7 5v13"/><path d="M9 21v-6h6v6"/><circle cx="12" cy="11" r="1"/></svg>
+                    </div>
+                    <span>Healthcare <br>& Hospitals</span>
+                </div>
+                
+                <!-- Panel 02 -->
+                <div class="ind-tile">
+                    <div class="tile-inner-glow"></div>
+                    <div class="ind-icon-wrap">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 21V10l6 4V10l6 4V10l6 4v7H3z"/></svg>
+                    </div>
+                    <span>Manufacturing <br>& Industrial</span>
+                </div>
+                
+                <!-- Panel 03 -->
+                <div class="ind-tile">
+                    <div class="tile-inner-glow"></div>
+                    <div class="ind-icon-wrap">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/><path d="M3 4h2l2.5 11h10L20 6H6"/></svg>
+                    </div>
+                    <span>Retail & <br>Distribution</span>
+                </div>
+                
+                <!-- Panel 04 -->
+                <div class="ind-tile">
+                    <div class="tile-inner-glow"></div>
+                    <div class="ind-icon-wrap">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 9 12 5 2 9l10 4 10-4z"/><path d="M6 11v5c0 1 3 3 6 3s6-2 6-3v-5"/></svg>
+                    </div>
+                    <span>Educational <br>Institutions</span>
+                </div>
+                
+                <!-- Panel 05 -->
+                <div class="ind-tile">
+                    <div class="tile-inner-glow"></div>
+                    <div class="ind-icon-wrap">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>
+                    </div>
+                    <span>Professional <br>Services</span>
+                </div>
+                
+                <!-- Panel 06 -->
+                <div class="ind-tile">
+                    <div class="tile-inner-glow"></div>
+                    <div class="ind-icon-wrap">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 21h18"/><path d="M5 21V11l7-6 7 6v10"/><path d="M9 21v-6h6v6"/></svg>
+                    </div>
+                    <span>Hospitality <br>& Service</span>
+                </div>
+                
+                <!-- Panel 07 -->
+                <div class="ind-tile">
+                    <div class="tile-inner-glow"></div>
+                    <div class="ind-icon-wrap">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+                    </div>
+                    <span>NGOs & <br>Foundations</span>
+                </div>
+                
+                <!-- Panel 08 -->
+                <div class="ind-tile">
+                    <div class="tile-inner-glow"></div>
+                    <div class="ind-icon-wrap">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 21V8l6-3v16"/><path d="M9 21V11l6-3v13"/><path d="M15 21V13l6-2v10"/></svg>
+                    </div>
+                    <span>Corporate <br>Enterprises</span>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <!-- Clean centered indicator code -->
+    
+</section>
+<section><div class="sec-label"></div></section>
+<!-- ══════════════════════════════════════════
+     §05 LEADERSHIP
+══════════════════════════════════════════ -->
+<section id="leadership" class="page-sec leadership-hero-sec" 
+         style="position: relative; 
+                background-image: url('lds.png'); 
+                background-repeat: no-repeat; 
+                background-position: center bottom; 
+                background-size: cover; 
+                padding: 20px 0; 
+                overflow: hidden; 
+                color: #333333; 
+                font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+
+    <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 24px;">
+        
+        <div class="sec-head" data-aos="fade-up" style="text-align: center; margin-bottom: 70px;">
+            
+            <div class="leadership-badge" 
+                 style="display: inline-block; 
+                        padding: 6px 20px; 
+                        border: 1px solid rgba(3, 40, 118, 0.4); 
+                        color: #04173e; 
+                        background: rgba(26, 86, 219, 0.03);
+                        border-radius: 30px; 
+                        font-size: 11px; 
+                        font-weight: 700; 
+                        letter-spacing: 2px; 
+                        text-transform: uppercase; 
+                        margin-bottom: 24px;
+                        cursor: pointer;
+                        box-shadow: 0 4px 12px rgba(26, 86, 219, 0.03);
+                        transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);"
+                 onmouseover="this.style.borderColor='#1a56db'; this.style.backgroundColor='#1a56db'; this.style.color='#ffffff'; this.style.letterSpacing='3px'; this.style.boxShadow='0 8px 20px rgba(26, 86, 219, 0.3)'; this.style.transform='translateY(-3px)';"
+                 onmouseout="this.style.borderColor='rgba(26, 86, 219, 0.4)'; this.style.backgroundColor='rgba(26, 86, 219, 0.03)'; this.style.color='#1a56db'; this.style.letterSpacing='2px'; this.style.boxShadow='0 4px 12px rgba(26, 86, 219, 0.03)'; this.style.transform='translateY(0)';">
+                LEADERSHIP TEAM
+            </div>
+            
+            <h2 class="banner-title" 
+                 style="font-size: 52px; 
+                        line-height: 1.15; 
+                        font-weight: 800; 
+                        margin: 0 0 20px 0; 
+                        color: #0f172a;
+                        letter-spacing: -0.5px;
+                        cursor: default;
+                        transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);"
+                 onmouseover="this.style.transform='translateY(-2px) scale(1.01) skewX(-1deg)'; this.style.letterSpacing='0px';"
+                 onmouseout="this.style.transform='translateY(0) scale(1) skewX(0deg)'; this.style.letterSpacing='-0.5px';">
+                Driven by Experience,<br>
+                <span class="highlight-blue" 
+                      style="color: #091530; 
+                             display: inline-block;
+                             transition: all 0.4s ease;"
+                      onmouseover="this.style.color='#2563eb'; this.style.transform='scale(1.03)';"
+                      onmouseout="this.style.color='#1a56db'; this.style.transform='scale(1)';">
+                      Intelligence & Excellence
+                </span>
+            </h2>
+            
+            <div class="dot-divider" style="display: flex; justify-content: center; align-items: center; margin: 25px 0;">
+                <span style="width: 50px; height: 3px; background: linear-gradient(90deg, #1a56db, #60a5fa); display: inline-block; border-radius: 4px; opacity: 0.8; transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);"
+                      onmouseover="this.style.width='120px'; this.style.opacity='1'; this.style.boxShadow='0 0 12px #60a5fa';"
+                      onmouseout="this.style.width='50px'; this.style.opacity='0.8'; this.style.boxShadow='none';"></span>
+            </div>
+            
+            <p class="banner-desc" 
+               style="font-size: 19px; 
+                      max-width: 720px; 
+                      margin: 0 auto; 
+                      line-height: 1.65; 
+                      color: #021939;
+                      transition: color 0.4s ease;"
+               onmouseover="this.style.color='#0f172a';"
+               onmouseout="this.style.color='#475569';">
+                A multidisciplinary team bringing expertise across finance, BI, technology, operations, governance, and strategic consulting.
+            </p>
+        </div>
+
+        <div style="text-align: center; margin-top: 60px; margin-bottom: 20px;">
+            <h3 class="team-subtitle" data-aos="fade-up" 
+                style="font-size: 34px; 
+                       font-weight: 800; 
+                       margin: 0 0 12px 0; 
+                       color: #0f172a; 
+                       letter-spacing: -0.3px;
+                       display: inline-block;
+                       cursor: default;
+                       transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);"
+                onmouseover="this.style.transform='translateY(-5px) scale(1.03)'; this.style.color='#1a56db';"
+                onmouseout="this.style.transform='translateY(0) scale(1)'; this.style.color='#0f172a';">
+                Our Management Team
+            </h3>
+            
+            <div class="dot-divider" data-aos="fade-up" data-aos-delay="50" style="display: flex; justify-content: center; align-items: center; margin-top: 12px;">
+                <span style="width: 40px; height: 3px; background: #1a56db; display: inline-block; border-radius: 4px; transition: all 0.4s ease;"
+                      onmouseover="this.style.width='70px'; this.style.backgroundColor='#60a5fa';"
+                      onmouseout="this.style.width='40px'; this.style.backgroundColor='#1a56db';"></span>
+            </div>
+        </div>
+        
+    </div>
+</section>
+<section id="leadership-content" class="page-sec sec-white leadership-team-sec">
+    <div class="container">
+        <div class="leaders-row">
+            <!-- Marydas Joseph -->
+            <div class="leader-card" data-aos="fade-up" data-aos-delay="0">
+                <div class="avatar-wrap">
+                    <img src="images/team-mj.jpg" alt="Marydas Joseph" class="leader-avatar-img">
+                    <div class="avatar-badge">MJ</div>
+                </div>
+                <h4 class="leader-name">Marydas Joseph</h4>
+                <div class="leader-title">Management Team</div>
+                <p class="leader-bio">Visionary leader with extensive experience in driving strategic growth and operational excellence across diverse industries.</p>
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="linkedin-btn">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                    </svg>
+                </a>
+            </div>
+
+            <!-- Noel Cyriac -->
+            <div class="leader-card" data-aos="fade-up" data-aos-delay="150">
+                <div class="avatar-wrap">
+                    <img src="images/team-nc.jpg" alt="Noel Cyriac" class="leader-avatar-img">
+                    <div class="avatar-badge">NC</div>
+                </div>
+                <h4 class="leader-name">Noel Cyriac</h4>
+                <div class="leader-title">Management Team</div>
+                <p class="leader-bio">Expert in business intelligence and analytics, passionate about transforming data into actionable insights.</p>
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="linkedin-btn">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                    </svg>
+                </a>
+            </div>
+
+            <!-- Niby Mathew -->
+            <div class="leader-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="avatar-wrap">
+                    <img src="images/team-nm.jpg" alt="Niby Mathew" class="leader-avatar-img">
+                    <div class="avatar-badge">NM</div>
+                </div>
+                <h4 class="leader-name">Niby Mathew</h4>
+                <div class="leader-title">Management Team</div>
+                <p class="leader-bio">Seasoned professional with a proven track record in corporate strategy, governance, and client success.</p>
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="linkedin-btn">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+
+       <!-- ==================== EXPERTISE AREAS SECTION ==================== -->
+        <!-- Subtitle Head Zone -->
+        <div style="text-align: center; margin-top: 100px; margin-bottom: 50px;">
+            <h3 class="team-subtitle" data-aos="fade-up" 
+                style="font-size: 36px; 
+                       font-weight: 800; 
+                       margin: 0 0 14px 0; 
+                       color: #0f172a; 
+                       letter-spacing: -0.3px;
+                       display: inline-block;
+                       cursor: default;
+                       transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);"
+                onmouseover="this.style.transform='translateY(-25px)'; this.style.color='#1a56db';"
+                onmouseout="this.style.transform='translateY(0)'; this.style.color='#0f172a';">
+                Expertise Areas
+            </h3>
+            
+            <div class="dot-divider" data-aos="fade-up" data-aos-delay="50" style="display: flex; justify-content: center; align-items: center; margin-top: 15px;">
+                <span style="width: 40px; height: 3px; background: #1a56db; display: inline-block; border-radius: 4px; transition: all 0.9s cubic-bezier(0.16, 1, 0.3, 1);"
+                      onmouseover="this.style.width='110px'; this.style.backgroundColor='#60a5fa';"
+                      onmouseout="this.style.width='40px'; this.style.backgroundColor='#1a56db';"></span>
+            </div>
+        </div>
+
+        <!-- Flex/Grid Layout Container -->
+        <div class="exp-grid" style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; align-items: stretch; margin-bottom: 60px;">
+            
+            <!-- CARD 01: Financial Advisory (Factory/Enterprise Icon) -->
+            <div class="exp-card" data-aos="fade-up" data-aos-delay="0"
+                 style="flex: 1; min-width: 210px; max-width: 230px; background: #ffffff; border-radius: 20px; border: 1px solid rgba(226, 232, 240, 0.8); padding: 35px 24px; position: relative; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.015); display: flex; flex-direction: column; transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);"
+                 onmouseover="this.style.transform='translateY(-25px)'; this.style.borderColor='rgba(26, 86, 219, 0.3)'; this.style.boxShadow='0 25px 50px rgba(26, 86, 219, 0.08)';"
+                 onmouseout="this.style.transform='translateY(0)'; this.style.borderColor='rgba(226, 232, 240, 0.8)'; this.style.boxShadow='0 10px 30px rgba(15, 23, 42, 0.015)';"
+                 title="Financial Advisory">
+                
+                <div style="position: absolute; top: 20px; right: 20px; font-size: 12px; font-weight: 700; color: #1a56db; background: rgba(26, 86, 219, 0.06); padding: 4px 8px; border-radius: 12px;">01</div>
+                
+                <!-- SVG Icon Container -->
+                <div style="width: 64px; height: 64px; background: rgba(26, 86, 219, 0.05); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 25px;">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1a56db" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M2 20h20M20 20v-8l-4-4v4l-4-4v4L8 8v12h12zM4 20v-4h4v4H4z"></path>
+                    </svg>
+                </div>
+                
+                <span class="exp-bar" style="width: 30px; height: 3px; background: linear-gradient(90deg, #1a56db, #60a5fa); display: block; margin-bottom: 15px; border-radius: 2px;"></span>
+                <h5 style="font-size: 17px; font-weight: 800; color: #0f172a; margin: 0 0 12px 0; line-height: 1.3;">Financial Advisory</h5>
+                <p style="font-size: 13px; color: #475569; line-height: 1.6; margin: 0; flex-grow: 1;">Profitability, MIS, budgeting, forecasting, and performance management.</p>
+            </div>
+
+            <!-- CARD 02: Business Intelligence (Data Dashboard Icon) -->
+            <div class="exp-card" data-aos="fade-up" data-aos-delay="70"
+                 style="flex: 1; min-width: 210px; max-width: 230px; background: #ffffff; border-radius: 20px; border: 1px solid rgba(226, 232, 240, 0.8); padding: 35px 24px; position: relative; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.015); display: flex; flex-direction: column; transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);"
+                 onmouseover="this.style.transform='translateY(-25px)'; this.style.borderColor='rgba(26, 86, 219, 0.3)'; this.style.boxShadow='0 25px 50px rgba(26, 86, 219, 0.08)';"
+                 onmouseout="this.style.transform='translateY(0)'; this.style.borderColor='rgba(226, 232, 240, 0.8)'; this.style.boxShadow='0 10px 30px rgba(15, 23, 42, 0.015)';"
+                 title="Business Intelligence">
+                
+                <div style="position: absolute; top: 20px; right: 20px; font-size: 12px; font-weight: 700; color: #1a56db; background: rgba(26, 86, 219, 0.06); padding: 4px 8px; border-radius: 12px;">02</div>
+                
+                <!-- SVG Icon Container -->
+                <div style="width: 64px; height: 64px; background: rgba(26, 86, 219, 0.05); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 25px;">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1a56db" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="20" x2="18" y2="10"></line>
+                        <line x1="12" y1="20" x2="12" y2="4"></line>
+                        <line x1="6" y1="20" x2="6" y2="14"></line>
+                        <circle cx="18" cy="10" r="2" fill="#ffffff"></circle>
+                        <circle cx="12" cy="4" r="2" fill="#ffffff"></circle>
+                        <circle cx="6" cy="14" r="2" fill="#ffffff"></circle>
+                    </svg>
+                </div>
+                
+                <span class="exp-bar" style="width: 30px; height: 3px; background: linear-gradient(90deg, #1a56db, #60a5fa); display: block; margin-bottom: 15px; border-radius: 2px;"></span>
+                <h5 style="font-size: 17px; font-weight: 800; color: #0f172a; margin: 0 0 12px 0; line-height: 1.3;">Business Intelligence</h5>
+                <p style="font-size: 13px; color: #475569; line-height: 1.6; margin: 0; flex-grow: 1;">Power BI implementation, analytics, automation, and executive dashboards.</p>
+            </div>
+
+            <!-- CARD 03: Operational Excellence (System Gear Icon) -->
+            <div class="exp-card" data-aos="fade-up" data-aos-delay="140"
+                 style="flex: 1; min-width: 210px; max-width: 230px; background: #ffffff; border-radius: 20px; border: 1px solid rgba(226, 232, 240, 0.8); padding: 35px 24px; position: relative; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.015); display: flex; flex-direction: column; transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);"
+                 onmouseover="this.style.transform='translateY(-25px)'; this.style.borderColor='rgba(26, 86, 219, 0.3)'; this.style.boxShadow='0 25px 50px rgba(26, 86, 219, 0.08)';"
+                 onmouseout="this.style.transform='translateY(0)'; this.style.borderColor='rgba(226, 232, 240, 0.8)'; this.style.boxShadow='0 10px 30px rgba(15, 23, 42, 0.015)';"
+                 title="Operational Excellence">
+                
+                <div style="position: absolute; top: 20px; right: 20px; font-size: 12px; font-weight: 700; color: #1a56db; background: rgba(26, 86, 219, 0.06); padding: 4px 8px; border-radius: 12px;">03</div>
+                
+                <!-- SVG Icon Container -->
+                <div style="width: 64px; height: 64px; background: rgba(26, 86, 219, 0.05); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 25px;">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1a56db" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                </div>
+                
+                <span class="exp-bar" style="width: 30px; height: 3px; background: linear-gradient(90deg, #1a56db, #60a5fa); display: block; margin-bottom: 15px; border-radius: 2px;"></span>
+                <h5 style="font-size: 17px; font-weight: 800; color: #0f172a; margin: 0 0 12px 0; line-height: 1.3;">Operational Excellence</h5>
+                <p style="font-size: 13px; color: #475569; line-height: 1.6; margin: 0; flex-grow: 1;">Process optimization, SOP development, and governance frameworks.</p>
+            </div>
+
+            <!-- CARD 04: Digital Transformation (Brain Network Icon) -->
+            <div class="exp-card" data-aos="fade-up" data-aos-delay="210"
+                 style="flex: 1; min-width: 210px; max-width: 230px; background: #ffffff; border-radius: 20px; border: 1px solid rgba(226, 232, 240, 0.8); padding: 35px 24px; position: relative; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.015); display: flex; flex-direction: column; transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);"
+                 onmouseover="this.style.transform='translateY(-25px)'; this.style.borderColor='rgba(26, 86, 219, 0.3)'; this.style.boxShadow='0 25px 50px rgba(26, 86, 219, 0.08)';"
+                 onmouseout="this.style.transform='translateY(0)'; this.style.borderColor='rgba(226, 232, 240, 0.8)'; this.style.boxShadow='0 10px 30px rgba(15, 23, 42, 0.015)';"
+                 title="Digital Transformation">
+                
+                <div style="position: absolute; top: 20px; right: 20px; font-size: 12px; font-weight: 700; color: #1a56db; background: rgba(26, 86, 219, 0.06); padding: 4px 8px; border-radius: 12px;">04</div>
+                
+                <!-- SVG Icon Container -->
+                <div style="width: 64px; height: 64px; background: rgba(26, 86, 219, 0.05); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 25px;">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1a56db" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96-.44 2.5 2.5 0 0 1 0-3.12 3 3 0 0 1 0-4.88 2.5 2.5 0 0 1 0-3.12A2.5 2.5 0 0 1 9.5 2zM14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96-.44 2.5 2.5 0 0 0 0-3.12 3 3 0 0 0 0-4.88 2.5 2.5 0 0 0 0-3.12A2.5 2.5 0 0 0 14.5 2z"></path>
+                    </svg>
+                </div>
+                
+                <span class="exp-bar" style="width: 30px; height: 3px; background: linear-gradient(90deg, #1a56db, #60a5fa); display: block; margin-bottom: 15px; border-radius: 2px;"></span>
+                <h5 style="font-size: 17px; font-weight: 800; color: #0f172a; margin: 0 0 12px 0; line-height: 1.3;">Digital Transformation</h5>
+                <p style="font-size: 13px; color: #475569; line-height: 1.6; margin: 0; flex-grow: 1;">ERP advisory, implementation governance, and technology alignment.</p>
+            </div>
+
+            <!-- CARD 05: Strategic Leadership (Corporate Network Nodes Icon) -->
+            <div class="exp-card" data-aos="fade-up" data-aos-delay="280"
+                 style="flex: 1; min-width: 210px; max-width: 230px; background: #ffffff; border-radius: 20px; border: 1px solid rgba(226, 232, 240, 0.8); padding: 35px 24px; position: relative; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.015); display: flex; flex-direction: column; transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);"
+                 onmouseover="this.style.transform='translateY(-25px)'; this.style.borderColor='rgba(26, 86, 219, 0.3)'; this.style.boxShadow='0 25px 50px rgba(26, 86, 219, 0.08)';"
+                 onmouseout="this.style.transform='translateY(0)'; this.style.borderColor='rgba(226, 232, 240, 0.8)'; this.style.boxShadow='0 10px 30px rgba(15, 23, 42, 0.015)';"
+                 title="Strategic Leadership">
+                
+                <div style="position: absolute; top: 20px; right: 20px; font-size: 12px; font-weight: 700; color: #1a56db; background: rgba(26, 86, 219, 0.06); padding: 4px 8px; border-radius: 12px;">05</div>
+                
+                <!-- SVG Icon Container -->
+                <div style="width: 64px; height: 64px; background: rgba(26, 86, 219, 0.05); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 25px;">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1a56db" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                </div>
+                
+                <span class="exp-bar" style="width: 30px; height: 3px; background: linear-gradient(90deg, #1a56db, #60a5fa); display: block; margin-bottom: 15px; border-radius: 2px;"></span>
+                <h5 style="font-size: 17px; font-weight: 800; color: #0f172a; margin: 0 0 12px 0; line-height: 1.3;">Strategic Leadership</h5>
+                <p style="font-size: 13px; color: #475569; line-height: 1.6; margin: 0; flex-grow: 1;">Board reporting, risk visibility, and decision-support systems.</p>
+            </div>
+
+        </div>
+        
+        <!-- Bottom Section Sub-Label Indicator -->
+        <div class="sec-label" style="text-align: center; font-size: 11px; font-weight: 700; letter-spacing: 2px; color: #94a3b8; margin-top: 50px; text-transform: uppercase;">🏆 Excellence. Impact. Leadership.</div>
+    </div>
+</section>
+<!-- ==========================================================================
+     §06 OUR CLIENTS SECTION (EXACT ILLUSTRATIVE MATCH)
+========================================================================== -->
+<section id="clients" class="page-sec sec-off premium-clients-section">
+    <!-- Viewport binding graphic mesh layer -->
+    <div class="clients-backdrop-layer" style="background-image: url('client.png');"></div>
+
+    <div class="container clients-inner-container">
+        
+        <!-- --- 1. HERO COPY INTRO SYSTEM --- -->
+        <div class="clients-hero-split">
+            <div class="clients-hero-left" data-aos="fade-right">
+                <span class="eyebrow">OUR CLIENTS</span>
+                <h2>Trusted by Organizations <br><span class="gradient-blue-text">Committed to Growth</span></h2>
+                <p class="sec-sub-primary">At HABQORE, we partner with organizations that believe in data-driven decision-making, operational excellence, and sustainable growth.</p>
+                <p class="sec-sub-secondary">Our clients range from emerging enterprises to established institutions across healthcare, manufacturing, education, retail, hospitality, professional services, NGOs, and corporate sectors.</p>
+                <a href="#success-stories" class="explore-impact-link">
+                    Explore Our Impact 
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+            </div>
+            <!-- Protects the spatial clearance geometry of the digital globe artwork -->
+            <div class="clients-hero-right-spacer"></div>
+        </div>
+
+        <!-- --- 2. VALUE PROPOSITION HORIZONTAL MATRIX GRID --- -->
+        <div class="why-clients-choose-panel" data-aos="fade-up">
+            <h3 class="panel-section-title">Why Clients Choose HABQORE</h3>
+            <div class="why-chips-matrix-grid">
+                <!-- Chip 1 -->
+                <div class="matrix-chip-item">
+                    <div class="chip-ico-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg></div>
+                    <div class="chip-label-box"><strong>Strategic</strong><p>Business Intelligence</p></div>
+                </div>
+                <!-- Chip 2 -->
+                <div class="matrix-chip-item">
+                    <div class="chip-ico-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg></div>
+                    <div class="chip-label-box"><strong>Leadership-Focused</strong><p>Reporting</p></div>
+                </div>
+                <!-- Chip 3 -->
+                <div class="matrix-chip-item">
+                    <div class="chip-ico-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg></div>
+                    <div class="chip-label-box"><strong>Power BI &amp;</strong><p>Analytics Expertise</p></div>
+                </div>
+                <!-- Chip 4 -->
+                <div class="matrix-chip-item">
+                    <div class="chip-ico-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"></path><path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"></path></svg></div>
+                    <div class="chip-label-box"><strong>Financial</strong><p>Performance Improvement</p></div>
+                </div>
+                <!-- Chip 5 -->
+                <div class="matrix-chip-item">
+                    <div class="chip-ico-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
+                    <div class="chip-label-box"><strong>Governance &amp;</strong><p>Control Frameworks</p></div>
+                </div>
+                <!-- Chip 6 -->
+                <div class="matrix-chip-item">
+                    <div class="chip-ico-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg></div>
+                    <div class="chip-label-box"><strong>Independent</strong><p>ERP Advisory</p></div>
+                </div>
+                <!-- Chip 7 -->
+                <div class="matrix-chip-item">
+                    <div class="chip-ico-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></div>
+                    <div class="chip-label-box"><strong>Measurable</strong><p>Business Outcomes</p></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- --- 3. PREMIUM DECK CAROUSEL STREAM --- -->
+        <div id="success-stories" class="success-stories-carousel-row" data-aos="fade-up">
+            
+            <!-- Left Side Static Anchor Card -->
+            <div class="carousel-static-sidebar-panel">
+                <div class="trophy-badge-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.45 1-1 1H4v2h16v-2h-5c-.55 0-1-.45-1-1v-2.34"></path><path d="M12 2a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4 4 4 0 0 1-4-4V6a4 4 0 0 1 4-4z"></path></svg>
+                </div>
+                <h3>Our Client <br><span>Success Philosophy</span></h3>
+                <p class="philosophy-lede">We measure our success by the success of our clients.</p>
+                <p class="philosophy-body">Every engagement is designed to create lasting value through improved visibility, stronger controls, enhanced profitability, and scalable systems.</p>
+                
+                <!-- Explicit Slider Directional Controls -->
+                <div class="carousel-nav-arrows">
+                    <button class="nav-arrow-btn prev-btn" aria-label="Previous Case"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+                    <button class="nav-arrow-btn next-btn" aria-label="Next Case"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+                </div>
+            </div>
+
+            <!-- Right Slider Dynamic Tracks Container -->
+            <div class="carousel-cards-slider-viewport">
+                <div class="carousel-cards-slider-track">
+                    
+                    <!-- Case Card 1: Healthcare -->
+                    <div class="case-portfolio-card">
+                        <div class="card-media-header">
+                            <div class="media-aspect-ratio-box" style="background-image: url('images/case-healthcare.jpg');"></div>
+                            <span class="industry-badge blue-theme">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="b-ico"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                                Healthcare
+                            </span>
+                        </div>
+                        <div class="card-narrative-body">
+                            <p class="quote-text">"HABQORE's Power BI dashboards transformed our reporting. We now track everything in real-time."</p>
+                            <span class="quote-attribution">&mdash; CFO, Multi-Speciality Hospital</span>
+                        </div>
+                        <div class="card-metric-footer-nodes">
+                            <div class="m-node"><strong>35%</strong><span>Increase in <br>Operational Efficiency</span></div>
+                            <div class="m-node"><strong>50+</strong><span>Dashboards <br>Implemented</span></div>
+                            <button class="expand-case-btn" aria-label="View Details">+</button>
+                        </div>
+                    </div>
+
+                    <!-- Case Card 2: Manufacturing -->
+                    <div class="case-portfolio-card">
+                        <div class="card-media-header">
+                            <div class="media-aspect-ratio-ratio" style="background-image: url('images/case-manufacturing.jpg');"></div>
+                            <span class="industry-badge orange-theme">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="b-ico"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path></svg>
+                                Manufacturing
+                            </span>
+                        </div>
+                        <div class="card-narrative-body">
+                            <p class="quote-text">"Their financial intelligence solution helped us reduce costs and improve margins significantly."</p>
+                            <span class="quote-attribution">&mdash; Finance Director, Manufacturing Co.</span>
+                        </div>
+                        <div class="card-metric-footer-nodes">
+                            <div class="m-node"><strong>18%</strong><span>Cost <br>Reduction</span></div>
+                            <div class="m-node"><strong>22%</strong><span>Margin <br>Improvement</span></div>
+                            <button class="expand-case-btn" aria-label="View Details">+</button>
+                        </div>
+                    </div>
+
+                    <!-- Case Card 3: Education -->
+                    <div class="case-portfolio-card">
+                        <div class="card-media-header">
+                            <div class="media-aspect-ratio-box" style="background-image: url('images/case-education.jpg');"></div>
+                            <span class="industry-badge purple-theme">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="b-ico"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path></svg>
+                                Education
+                            </span>
+                        </div>
+                        <div class="card-narrative-body">
+                            <p class="quote-text">"We get complete visibility into fees, expenses, and performance across all our campuses."</p>
+                            <span class="quote-attribution">&mdash; Director, Education Group</span>
+                        </div>
+                        <div class="card-metric-footer-nodes">
+                            <div class="m-node"><strong>40%</strong><span>Faster Decision <br>Making</span></div>
+                            <div class="m-node"><strong>100%</strong><span>Accurate Financial <br>Reporting</span></div>
+                            <button class="expand-case-btn" aria-label="View Details">+</button>
+                        </div>
+                    </div>
+
+                    <!-- Case Card 4: Retail -->
+                    <div class="case-portfolio-card">
+                        <div class="card-media-header">
+                            <div class="media-aspect-ratio-box" style="background-image: url('images/case-retail.jpg');"></div>
+                            <span class="industry-badge green-theme">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="b-ico"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle></svg>
+                                Retail
+                            </span>
+                        </div>
+                        <div class="card-narrative-body">
+                            <p class="quote-text">"Sales, inventory, and profitability dashboards give us the control we always needed."</p>
+                            <span class="quote-attribution">&mdash; COO, Retail Chain</span>
+                        </div>
+                        <div class="card-metric-footer-nodes">
+                            <div class="m-node"><strong>28%</strong><span>Inventory <br>Optimization</span></div>
+                            <div class="m-node"><strong>15%</strong><span>Profit <br>Growth</span></div>
+                            <button class="expand-case-btn" aria-label="View Details">+</button>
+                        </div>
+                    </div>
+
+                </div>
+                <!-- Pagination Dots indicators -->
+                <div class="carousel-pagination-dots">
+                    <span class="dot active"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                </div>
+            </div>
+
+        </div>
+
+       <!-- --- 4. INSIGNIA CORPORATE TRUST BAR (HIGH-FIDELITY VECTOR SYSTEMS) --- -->
+        <div class="corporate-trust-insignia-panel" data-aos="fade-up">
+            <span class="insignia-panel-title">TRUSTED BY GROWING ORGANIZATIONS</span>
+            <div class="insignia-scroller-wrap">
+                <button class="insignia-nav-arrow left-arrow" aria-label="Scroll Logos Left">&larr;</button>
+                <div class="insignia-flex-track">
+                    
+                    <!-- Apollo Hospitals -->
+                    <div class="insignia-item-logo" title="Apollo Hospitals">
+                        <svg width="130" height="36" viewBox="0 0 130 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 4L4 28H14L16 22H24l2 6h10L24 4H12zm7 6l4 10h-8l4-10z" fill="#0f766e"/>
+                            <text x="42" y="22" font-family="system-ui, sans-serif" font-weight="900" font-size="15" fill="#0f766e" letter-spacing="-0.5">Apollo</text>
+                            <text x="42" y="31" font-family="system-ui, sans-serif" font-weight="700" font-size="8" fill="#14b8a6" letter-spacing="1">HOSPITALS</text>
+                        </svg>
+                    </div>
+
+                    <!-- LuLu -->
+                    <div class="insignia-item-logo" title="LuLu Group">
+                        <svg width="90" height="36" viewBox="0 0 90 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="2" y="4" width="86" height="28" rx="6" fill="#dc2626" fill-opacity="0.05" stroke="#dc2626" stroke-width="1.5"/>
+                            <text x="45" y="23" text-anchor="middle" font-family="Georgia, serif" font-weight="900" font-size="18" font-style="italic" fill="#dc2626">LuLu</text>
+                        </svg>
+                    </div>
+
+                    <!-- TATA Motors -->
+                    <div class="insignia-item-logo" title="TATA Motors">
+                        <svg width="120" height="36" viewBox="0 0 120 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M18 6C10 6 4 11 4 18s6 12 14 12c4 0 9-2 11-5l-4-3c-2 2-5 3-7 3-5 0-9-3-9-7h22v-1c0-7-6-11-14-11zm-5 10c1-3 3-5 5-5s4 2 5 5h-10z" fill="#1d4ed8"/>
+                            <text x="36" y="20" font-family="system-ui, sans-serif" font-weight="800" font-size="14" fill="#1d4ed8" letter-spacing="1">TATA</text>
+                            <text x="36" y="29" font-family="system-ui, sans-serif" font-weight="600" font-size="9" fill="#64748b" letter-spacing="0.5">MOTORS</text>
+                        </svg>
+                    </div>
+
+                    <!-- Deloitte -->
+                    <div class="insignia-item-logo" title="Deloitte">
+                        <svg width="110" height="36" viewBox="0 0 110 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <text x="5" y="25" font-family="system-ui, sans-serif" font-weight="900" font-size="22" fill="#000000" letter-spacing="-0.8">Deloitte</text>
+                            <circle cx="94" cy="22" r="3.5" fill="#84cc16"/>
+                        </svg>
+                    </div>
+
+                    <!-- Aster DM Healthcare -->
+                    <div class="insignia-item-logo" title="Aster DM Healthcare">
+                        <svg width="140" height="36" viewBox="0 0 140 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M6 24l6-16h4l6 16h-4l-1.5-4h-5l-1.5 4H6zm6-7.5l1.5-4 1.5 4h-3z" fill="#2563eb"/>
+                            <text x="32" y="19" font-family="system-ui, sans-serif" font-weight="800" font-size="14" fill="#2563eb" letter-spacing="-0.3">Aster</text>
+                            <text x="32" y="29" font-family="system-ui, sans-serif" font-weight="700" font-size="8" fill="#06b6d4" letter-spacing="0.5">DM HEALTHCARE</text>
+                        </svg>
+                    </div>
+
+                    <!-- Kalyan Jewellers -->
+                    <div class="insignia-item-logo" title="Kalyan Jewellers">
+                        <svg width="130" height="36" viewBox="0 0 130 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M16 6l-10 12 10 12 10-12-10-12z" fill="#b45309" opacity="0.15"/>
+                            <text x="32" y="20" font-family="Georgia, serif" font-weight="900" font-size="15" fill="#b45309" letter-spacing="0.5">KALYAN</text>
+                            <text x="32" y="29" font-family="system-ui, sans-serif" font-weight="600" font-size="8" fill="#64748b" letter-spacing="2">JEWELLERS</text>
+                        </svg>
+                    </div>
+
+                    <!-- Sairam Institutions -->
+                    <div class="insignia-item-logo" title="Sairam Institutions">
+                        <svg width="130" height="36" viewBox="0 0 130 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="4" y="6" width="24" height="24" rx="4" fill="#0284c7" fill-opacity="0.1"/>
+                            <path d="M16 10l7 5-7 5-7-5 7-5z" fill="#0284c7"/>
+                            <text x="36" y="20" font-family="system-ui, sans-serif" font-weight="800" font-size="14" fill="#0f172a" letter-spacing="-0.3">Sairam</text>
+                            <text x="36" y="29" font-family="system-ui, sans-serif" font-weight="600" font-size="8" fill="#0284c7" letter-spacing="0.8">INSTITUTIONS</text>
+                        </svg>
+                    </div>
+
+                    <!-- Care Hospitals -->
+                    <div class="insignia-item-logo" title="Care Hospitals">
+                        <svg width="120" height="36" viewBox="0 0 120 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 8c-2 0-4 2-4 4v4c0 2 2 4 4 4h4c2 0 4-2 4-4v-4c0-2-2-4-4-4h-4zm2 3c1 0 2 1 2 2s-1 2-2 2-2-1-2-2 1-2 2-2z" fill="#4f46e5"/>
+                            <text x="28" y="20" font-family="system-ui, sans-serif" font-weight="800" font-size="15" fill="#0f172a" letter-spacing="-0.5">care</text>
+                            <text x="28" y="29" font-family="system-ui, sans-serif" font-weight="700" font-size="8" fill="#4f46e5" letter-spacing="1">HOSPITALS</text>
+                        </svg>
+                    </div>
+
+                </div>
+                <button class="insignia-nav-arrow right-arrow" aria-label="Scroll Logos Right">&rarr;</button>
+            </div>
+        </div>
+
+    </div>
+    <div class="sec-label">06. OUR CLIENTS</div>
+</section>
+
+    </div>
+    <div class="sec-label">06. OUR CLIENTS</div>
+</section>
+</section>
+<section id="careers" class="page-sec sec-off careers-premium-section">
+    <div class="careers-backdrop-layer" style="background-image: url('career.png');"></div>
+
+    <div class="container careers-inner-container">
+        <div class="careers-hero-split">
+            <div class="careers-hero-left" data-aos="fade-right">
+                <span class="eyebrow">Careers</span>
+                <h2>Build the Future of <br><span class="gradient-blue-text">Corporate Intelligence</span></h2>
+                <p class="sec-sub">Join a team passionate about finance, analytics, technology, and business transformation.</p>
+                <a href="#open-roles" class="btn-explore-opps">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+                    Explore Opportunities &rarr;
+                </a>
+            </div>
+            <div class="careers-hero-right-spacer"></div>
+        </div>
+
+        <div id="open-roles" class="careers-board-panel" data-aos="fade-up">
+            <div class="careers-board-grid">
+                
+                <div class="board-column feature-perks-panel">
+                    <div class="panel-header">
+                        <div class="header-icon-box blue-theme">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                        </div>
+                        <h3>Why Join HABQORE?</h3>
+                    </div>
+                    
+                    <ul class="careers-list">
+                        <li>
+                            <div class="list-icon-wrapper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg></div>
+                            <span>Work with diverse industries</span>
+                        </li>
+                        <li>
+                            <div class="list-icon-wrapper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></div>
+                            <span>Exposure to leadership consulting</span>
+                        </li>
+                        <li>
+                            <div class="list-icon-wrapper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg></div>
+                            <span>Power BI and analytics projects</span>
+                        </li>
+                        <li>
+                            <div class="list-icon-wrapper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"></path></svg></div>
+                            <span>Professional development opportunities</span>
+                        </li>
+                        <li>
+                            <div class="list-icon-wrapper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></div>
+                            <span>Collaborative work environment</span>
+                        </li>
+                        <li>
+                            <div class="list-icon-wrapper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></div>
+                            <span>Meaningful business impact</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="board-column active-roles-panel">
+                    <div class="panel-header">
+                        <div class="header-icon-box blue-theme">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+                        </div>
+                        <h3>Open Roles</h3>
+                    </div>
+
+                    <div class="role-pills">
+                        <span class="rp">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="pill-ico"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                            Business Intelligence Analysts
+                        </span>
+                        <span class="rp">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="pill-ico"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path><path d="M22 12A10 10 0 0 0 12 2v10z"></path></svg>
+                            Power BI Developers
+                        </span>
+                        <span class="rp">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="pill-ico"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                            Financial Analysts
+                        </span>
+                        <span class="rp">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="pill-ico"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+                            Management Consultants
+                        </span>
+                        <span class="rp">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="pill-ico"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+                            ERP Consultants
+                        </span>
+                        <span class="rp">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="pill-ico"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5v6c0 1.66 4 3 9 3s9-1.34 9-3V5"></path><path d="M3 11v6c0 1.66 4 3 9 3s9-1.34 9-3v-6"></path></svg>
+                            Data Analysts
+                        </span>
+                        <span class="rp">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="pill-ico"><path d="M3 3v18h18"></path><path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"></path></svg>
+                            Corporate Performance Consultants
+                        </span>
+                    </div>
+                    
+                    
+                </div>
+
+                <div class="board-column grow-cta-card">
+                    <div class="grow-inner-content">
+                        <div class="rocket-icon-badge">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2.5 3.19-2.5 5.5s3.19 2.5 5.5 2.5c2.31 0 4.24-1 5.5-2.5"></path><path d="M6 18l6-6"></path><path d="M9.5 8.5L12 6l3.5 3.5L13 12l-3.5-3.5z"></path><path d="M11.5 4.5L19.5 2s-2.5 8-2.5 8l-5.5-5.5z"></path></svg>
+                        </div>
+                        <h3>Grow With Us</h3>
+                        <p>Join a team redefining how organizations use intelligence to make better business decisions.</p>
+                       
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="careers-footer-metrics-bar" data-aos="fade-up" data-aos-delay="100">
+            <div class="metric-block-node">
+                <div class="metric-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
+                <div class="metric-text-box">
+                    <h4>Integrity</h4>
+                    <p>We do the right thing</p>
+                </div>
+            </div>
+            <div class="metric-bar-divider"></div>
+            <div class="metric-block-node">
+                <div class="metric-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path><line x1="12" y1="2" x2="12" y2="12"></line></svg></div>
+                <div class="metric-text-box">
+                    <h4>Innovation</h4>
+                    <p>We embrace new ideas</p>
+                </div>
+            </div>
+            <div class="metric-bar-divider"></div>
+            <div class="metric-block-node">
+                <div class="metric-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></div>
+                <div class="metric-text-box">
+                    <h4>Collaboration</h4>
+                    <p>We achieve more together</p>
+                </div>
+            </div>
+            <div class="metric-bar-divider"></div>
+            <div class="metric-block-node">
+                <div class="metric-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></div>
+                <div class="metric-text-box">
+                    <h4>Impact</h4>
+                    <p>We drive meaningful change</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <div class="sec-label">07. CAREERS</div>
+</section>
+
+
+
+
+
+
+
+
+
+<section id="contact" class="page-sec sec-white premium-contact with-map">
+
+    <div class="bd contact-field-bg" data-bg-src="" data-bg-overlay="0.97" data-bd-type="light"></div>
+    <div class="contact-sweep sweep-a"></div>
+    <div class="contact-sweep sweep-b"></div>
+
+    <div class="container">
+        <div class="sec-head" data-aos="fade-up">
+            <span class="eyebrow">Contact Us</span>
+            <h2>Let's Build a <em>Smarter Business</em> Together</h2>
+            <p class="sec-sub">HABQORE is ready to partner with your organization. Reach out through any of our channels or visit us at our main location.</p>
+        </div>
+
+        <div class="contact-grid premium-contact-grid contact-grid-map">
+            <div class="contact-info premium-contact-info" data-aos="fade-right">
+                <div class="contact-intro-panel">
+                    <span class="panel-kicker">Connect with our team</span>
+                    <h3>Find us or get in touch below.</h3>
+                    <p>We welcome your questions and interest in HABQORE. Use the details provided to contact us directly or visit our listed location.</p>
+                </div>
+
+                <div class="ci-item location-item">
+                    <div class="ci-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+                    <div><strong>HABIQON LIFE LLP</strong><p>[Insert Full Location Address Here],<br>[City], [State], [Zip/Postal Code]</p></div>
+                </div>
+                <div class="ci-item">
+                    <div class="ci-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+                    <div><strong>Phone</strong><p><a href="tel:+910000000000">+91 XXXXXXXXXX</a></p></div>
+                </div>
+                <div class="ci-item">
+                    <div class="ci-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+                    <div><strong>Email</strong><p><a href="mailto:info@habqore.com">info@habqore.com</a></p></div>
+                </div>
+                <div class="ci-item">
+                    <div class="ci-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+                    <div><strong>Website</strong><p><a href="#">www.habqore.com</a></p></div>
+                </div>
+            </div>
+
+            <div class="contact-map" data-aos="fade-left">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15715.438902506308!2d76.77289569772849!3d9.55394600293144!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b0636655c655c65%3A0xXXXXXXXXXXXXXX!2sAmal%20Jyothi%20College%20of%20Engineering!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </div>
+    <div class="sec-label">08. CONTACT US</div>
+</section>
+
+<!-- Back to Top -->
+<button class="back-top" id="backTop" aria-label="Back to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg>
+</button>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+
+
+
+<!-- ==========================================================================
+     §09 SITE FOOTER HUB (PREMIUM DEEP NAVY CONSOLE)
+========================================================================== -->
+<footer class="site-footer-premium">
+    <!-- Overlay mesh grid coordinates -->
+    <div class="footer-cyber-mesh"></div>
+    <div class="footer-glow-blob"></div>
+
+    <div class="container footer-core-grid">
+        
+        <!-- Column 1: Brand Ecosystem Monolith -->
+        <div class="footer-brand-column" data-aos="fade-up">
+            <div class="f-brand-logo-wrap">
+                <img src="logo final.png" alt="HABQORE" class="f-brand-logo-asset"
+                     onerror="this.style.display='none';document.getElementById('fLogoPremiumFallback').style.display='flex'">
+                
+                <div id="fLogoPremiumFallback" class="f-logo-premium-fallback" style="display:none">
+                    <svg width="36" height="36" class="f-fallback-ico"><use href="#habqore-logo-symbol"/></svg>
+                    <span class="f-fallback-text"><span class="txt-w">hab</span><span class="txt-b">qore</span></span>
+                </div>
+            </div>
+            <p class="f-tagline-sub">The Core of Corporate Intelligence</p>
+            <p class="f-summary-text">
+                HABQORE empowers organizational leadership through integrated Power BI frameworks, Cost Intelligence architecture, Risk Visibility governance, and operational workflow optimization to drive continuous performance.
+            </p>
+            <div class="f-motto-callout">
+                <span class="motto-indicator"></span>
+                <p class="motto-text">Transforming Data into Decisions. <br>Transforming Decisions into Performance.</p>
+            </div>
+        </div>
+
+        <!-- Column 2: Structural Navigation Links -->
+        <div class="footer-links-column" data-aos="fade-up" data-aos-delay="100">
+            <h5 class="f-column-title">Corporate Hub</h5>
+            <ul class="f-links-matrix">
+                <li><a href="#home"><span class="link-arrow">&rarr;</span> Home</a></li>
+                <li><a href="#about"><span class="link-arrow">&rarr;</span> About Us</a></li>
+                <li><a href="#services"><span class="link-arrow">&rarr;</span> Services</a></li>
+                <li><a href="#industries"><span class="link-arrow">&rarr;</span> Industries We Serve</a></li>
+                <li><a href="#leadership"><span class="link-arrow">&rarr;</span> Leadership Team</a></li>
+                <li><a href="#clients"><span class="link-arrow">&rarr;</span> Our Clients</a></li>
+                <li><a href="#careers"><span class="link-arrow">&rarr;</span> Careers</a></li>
+                <li><a href="#contact"><span class="link-arrow">&rarr;</span> Contact Us</a></li>
+            </ul>
+        </div>
+
+        <!-- Column 3: Service Stream Direct Access -->
+        <div class="footer-links-column" data-aos="fade-up" data-aos-delay="200">
+            <h5 class="f-column-title">Expertise Streams</h5>
+            <ul class="f-links-matrix">
+                <li><a href="#services"><span class="link-arrow">&rarr;</span> Power BI &amp; Corporate BI</a></li>
+                <li><a href="#services"><span class="link-arrow">&rarr;</span> Financial Intelligence</a></li>
+                <li><a href="#services"><span class="link-arrow">&rarr;</span> Financial Control &amp; MIS</a></li>
+                <li><a href="#services"><span class="link-arrow">&rarr;</span> Budgeting &amp; Corporate KPIs</a></li>
+                <li><a href="#services"><span class="link-arrow">&rarr;</span> Board Governance Architecture</a></li>
+                <li><a href="#services"><span class="link-arrow">&rarr;</span> Operational Excellence Systems</a></li>
+                <li><a href="#services"><span class="link-arrow">&rarr;</span> ERP Implementation Advisory</a></li>
+            </ul>
+        </div>
+
+        <!-- Column 4: Secure Node Connection Gateway -->
+        <div class="footer-contact-column" data-aos="fade-up" data-aos-delay="300">
+            <h5 class="f-column-title">Secure Connection</h5>
+            <div class="f-communication-cards">
+                <a href="mailto:info@habqore.com" class="f-connect-card">
+                    <div class="card-ico-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></div>
+                    <div class="card-meta-box"><span>Email Communications</span><strong>info@habqore.com</strong></div>
+                </a>
+                <a href="tel:+910000000000" class="f-connect-card">
+                    <div class="card-ico-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></div>
+                    <div class="card-meta-box"><span>Direct Advisory Line</span><strong>+91 XXXXXXXXXX</strong></div>
+                </a>
+                <a href="#" class="f-connect-card">
+                    <div class="card-ico-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg></div>
+                    <div class="card-meta-box"><span>Digital Web Domain</span><strong>www.habqore.com</strong></div>
+                </a>
+            </div>
+            <div class="f-entity-advisory-badge">
+                <span class="badge-status-marker"></span>
+                <span class="badge-identity">HABQORE is a flagship Advisory Brand of **HABIQON LIFE LLP**</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Bottom Legal Bar -->
+    <div class="footer-terminal-bar">
+        <div class="container terminal-flex-row">
+            <p class="copy-notice">&copy; 2026 **HABIQON LIFE LLP**. All Rights Reserved. Fully Certified Ecosystem Architecture.</p>
+            <p class="branding-notice">Corporate Intelligence Infrastructure Engine v3.1.0</p>
+        </div>
+    </div>
+</footer>
